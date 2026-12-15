@@ -1,0 +1,28 @@
+/* ==============================
+   SEARCH RESULTS
+============================== */
+
+.search-results {
+    padding-block: 32px;
+}
+
+.search-results > a {
+    color: var(--color-primary-hover);
+    text-decoration: underline;
+}
+
+.search-results h1 {
+    margin-block: 14px 6px;
+
+    font-size: clamp(24px, 3vw, 32px);
+}
+
+.search-results > p {
+    color: var(--color-text-light);
+}
+
+.search-results h2 {
+    margin: 22px 0 14px;
+
+    font-size: 18px;
+}

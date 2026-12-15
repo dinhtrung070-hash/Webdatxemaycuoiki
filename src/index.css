@@ -1,0 +1,86 @@
+/* ==============================
+   MÀU SẮC CHUNG
+============================== */
+
+:root {
+    --color-primary: #C9562B;
+    --color-primary-hover: #AD4520;
+    --color-secondary: #24473B;
+
+    --color-background: #FAF9F7;
+    --color-white: #FFFFFF;
+
+    --color-text: #171717;
+    --color-text-light: #666666;
+
+    --color-border: #E8E5E0;
+
+    --container-width: 1200px;
+    --border-radius: 12px;
+}
+
+/* ==============================
+   RESET CSS
+============================== */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--color-text);
+    background-color: var(--color-background);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul, ol {
+    list-style: none;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* ==============================
+   BỐ CỤC CHUNG
+============================== */
+
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 16px;
+    }
+}

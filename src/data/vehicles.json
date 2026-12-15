@@ -1,0 +1,68 @@
+[
+  {
+    "code": "XE-012",
+    "name": "Honda Vision 110",
+    "type": "Xe tay ga",
+    "cc": 110,
+    "plate": "59-A3 482.16",
+    "dailyPrice": 150000,
+    "km": 12450,
+    "image": "/vehicles/vision.jpg",
+    "description": "Gọn nhẹ, yên thấp, dễ xoay xở trong phố."
+  },
+  {
+    "code": "XE-016",
+    "name": "Yamaha Sirius 110",
+    "type": "Xe số",
+    "cc": 110,
+    "plate": "59-C2 184.27",
+    "dailyPrice": 100000,
+    "km": 15860,
+    "image": "/vehicles/sirius.jpg",
+    "description": "Thân xe gọn, phù hợp cho các chuyến đi hằng ngày."
+  },
+  {
+    "code": "XE-021",
+    "name": "Honda Air Blade 125",
+    "type": "Xe tay ga",
+    "cc": 125,
+    "plate": "59-F1 238.54",
+    "dailyPrice": 180000,
+    "km": 6840,
+    "image": "/vehicles/air-blade.jpg",
+    "description": "Yên dài, cốp rộng, tiện đi hai người và mang theo đồ."
+  },
+  {
+    "code": "XE-007",
+    "name": "Honda Wave Alpha 110",
+    "type": "Xe số",
+    "cc": 110,
+    "plate": "59-D1 450.73",
+    "dailyPrice": 110000,
+    "km": 8910,
+    "image": "/vehicles/wave-alpha.jpg",
+    "description": "Xe số nhẹ, dễ dắt và đỗ trong ngõ nhỏ."
+  },
+  {
+    "code": "XE-019",
+    "name": "Yamaha Janus 125",
+    "type": "Xe tay ga",
+    "cc": 125,
+    "plate": "59-B2 763.90",
+    "dailyPrice": 150000,
+    "km": 15320,
+    "image": "/vehicles/janus.jpg",
+    "description": "Sàn để chân phẳng, phù hợp cho những chuyến dạo phố."
+  },
+  {
+    "code": "XE-024",
+    "name": "Honda Winner X 150",
+    "type": "Xe côn tay",
+    "cc": 150,
+    "plate": "59-G1 917.35",
+    "dailyPrice": 200000,
+    "km": 9450,
+    "image": "/vehicles/winner-x.jpg",
+    "description": "Dáng thể thao, phù hợp với người đã quen xe côn tay."
+  }
+]
