@@ -83,10 +83,9 @@ export async function createRental(
 
             WHERE vehicle_id = ?
 
-            AND status IN ('pending', 'active')
-
-            AND pickup_time < ?
-            AND dropoff_time > ?
+            AND status IN ('pending', 'active', 'completed')
+            AND pickup_time < DATE_ADD(CAST(? AS DATETIME), INTERVAL 1 DAY)
+            AND dropoff_time + INTERVAL 1 DAY > ?
 
             LIMIT 1
 
@@ -106,7 +105,7 @@ export async function createRental(
             return {
                 success: false,
                 status: 409,
-                message: 'Xe đã có người đặt trong thời gian này.'
+                message: 'Xe không còn khả dụng trong thời gian đã chọn. Vui lòng chọn thời gian khác.'
             }
         }
 
@@ -226,7 +225,9 @@ export async function getRentalByCode(
             r.note,
             r.daily_price AS dailyPrice,
             r.rental_days AS days,
-            r.total_amount AS total,
+            r.total_amount AS baseTotal,
+r.late_fee AS lateFee,
+(r.total_amount + r.late_fee) AS total,
             r.status
 
         FROM rentals r
@@ -288,7 +289,9 @@ export async function getMyRentals(customerId) {
             r.note,
             r.daily_price AS dailyPrice,
             r.rental_days AS days,
-            r.total_amount AS total,
+            r.total_amount AS baseTotal,
+r.late_fee AS lateFee,
+(r.total_amount + r.late_fee) AS total,
             r.status,
 
             r.created_at AS createdAt,

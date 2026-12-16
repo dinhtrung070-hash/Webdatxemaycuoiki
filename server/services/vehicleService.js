@@ -14,7 +14,14 @@ export async function getAllVehicles(pickup, dropoff) {
             t.daily_price AS dailyPrice,
             v.km,
             i.image_url AS image,
-            t.description
+            t.description,
+            EXISTS (
+                SELECT 1 FROM rentals r
+                WHERE r.vehicle_id = v.id
+                AND r.status IN ('pending', 'active', 'completed')
+                AND r.pickup_time <= UTC_TIMESTAMP() + INTERVAL 7 HOUR
+                AND r.dropoff_time + INTERVAL 1 DAY > UTC_TIMESTAMP() + INTERVAL 7 HOUR
+            ) AS busyNow
 
         FROM vehicles v
 
@@ -30,7 +37,7 @@ export async function getAllVehicles(pickup, dropoff) {
 
     const params = []
 
-    // Loại bỏ xe đã có hợp đồng trùng lịch
+    // Cả lịch cũ và lịch mới đều cần 24 giờ sau giờ trả dự kiến.
     if (pickup && dropoff) {
 
         sql += `
@@ -40,10 +47,9 @@ export async function getAllVehicles(pickup, dropoff) {
 
                 WHERE r.vehicle_id = v.id
 
-                AND r.status IN ('pending', 'active')
-
-                AND r.pickup_time < ?
-                AND r.dropoff_time > ?
+                AND r.status IN ('pending', 'active', 'completed')
+                AND r.pickup_time < DATE_ADD(CAST(? AS DATETIME), INTERVAL 1 DAY)
+                AND r.dropoff_time + INTERVAL 1 DAY > ?
             )
         `
 
@@ -85,12 +91,12 @@ export async function getVehicleCalendar(code, start) {
 
                 WHERE r.vehicle_id = v.id
 
-                AND r.status IN ('pending', 'active')
+                AND r.status IN ('pending', 'active', 'completed')
 
                 AND r.pickup_time <
                     d.day_date + INTERVAL 1 DAY
 
-                AND r.dropoff_time > d.day_date
+                AND r.dropoff_time + INTERVAL 1 DAY > d.day_date
 
             ) AS busy
 

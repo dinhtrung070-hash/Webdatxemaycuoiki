@@ -544,9 +544,19 @@ function RentalDetail({ order, onCancel, message }) {
                             .toLocaleString('vi-VN')} đ
                     </p>
 
+                    {Number(order.lateFee) > 0 && (
+                        <p style={{ color: '#c2410c' }}>
+                            Phụ phí trả muộn ·{' '}
+                            {Number(order.lateFee).toLocaleString('vi-VN')} đ
+                        </p>
+                    )}
+
                     <strong className="booking-total">
-                        Tổng dự kiến · {order.total
-                            .toLocaleString('vi-VN')} đ
+                        {order.status === 'completed'
+                            ? 'Tổng thanh toán'
+                            : 'Tổng dự kiến'}
+                        {' · '}
+                        {Number(order.total).toLocaleString('vi-VN')} đ
                     </strong>
 
                     <RentalActions

@@ -73,6 +73,7 @@ CREATE TABLE IF NOT EXISTS `rentals` (
   `daily_price` int unsigned NOT NULL,
   `rental_days` int unsigned NOT NULL,
   `total_amount` bigint unsigned NOT NULL,
+  `late_fee` bigint unsigned NOT NULL DEFAULT 0,
   `status` enum('pending','active','completed','cancelled') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'pending',
   `cancelled_at` datetime DEFAULT NULL,
   `created_at` datetime DEFAULT CURRENT_TIMESTAMP,

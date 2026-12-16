@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { fetchVehicles } from '../../services/vehicleApi'
 import { ArrowRight, Tag, Motorbike, CalendarClock } from 'lucide-react'
 import heroImage from '../../assets/images/rong-hero.png'
 import xeSo from '../../assets/images/xe-so.png'
@@ -40,9 +41,34 @@ function Home({ vehicles = [] }) {
     const [selectedType, setSelectedType] = useState(ALL)
     const [showAll, setShowAll] = useState(false)
 
-    const filtered = selectedType === ALL
-        ? vehicles
-        : vehicles.filter(vehicle => vehicle.type === selectedType)
+    const [latestVehicles, setLatestVehicles] = useState(null)
+
+    useEffect(() => {
+        let active = true
+        let timer
+
+        async function refreshVehicles() {
+            try {
+                const data = await fetchVehicles()
+                if (active) setLatestVehicles(data)
+            } catch (error) {
+                console.error('Không thể cập nhật danh sách xe', error)
+            } finally {
+                if (active) timer = setTimeout(refreshVehicles, 60000)
+            }
+        }
+
+        refreshVehicles()
+        return () => {
+            active = false
+            clearTimeout(timer)
+        }
+    }, [])
+
+    const filtered = (latestVehicles ?? vehicles).filter(vehicle =>
+        !Number(vehicle.busyNow) &&
+        (selectedType === ALL || vehicle.type === selectedType)
+    )
 
     const visible = showAll
         ? filtered
@@ -185,6 +211,7 @@ function Home({ vehicles = [] }) {
                     {/* Hiển thị các thẻ xe */}
                     <div className="vehicle-grid">
 
+                        {visible.length === 0 && <p>Hiện chưa có xe phù hợp.</p>}
                         {visible.map(vehicle => (
                             <VehicleCard
                                 key={vehicle.code}

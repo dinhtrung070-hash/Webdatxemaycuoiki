@@ -139,7 +139,7 @@ export function summarize(orders, from, to) {
 
         days: s.days + o.days,
 
-        total: s.total + o.total
+        total: s.total + Number(o.total)
 
     }), {
         count: 0,

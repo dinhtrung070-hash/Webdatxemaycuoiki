@@ -122,7 +122,7 @@ export default function VehicleCalendar({
                             </strong>
 
                             <small>
-                                {busy ? 'Có đơn' : 'Trống'}
+                                {busy ? 'Có lịch bận' : 'Trống'}
                             </small>
 
                         </li>
@@ -132,8 +132,7 @@ export default function VehicleCalendar({
             </ul>
 
             <small>
-                Ngày có đơn vẫn có thể thuê ngoài
-                khung giờ đã đặt.
+                Bạn vẫn có thể thuê xe ngoài khung giờ bận trong ngày.
             </small>
 
         </section>
