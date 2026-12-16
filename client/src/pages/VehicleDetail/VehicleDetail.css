@@ -1,0 +1,394 @@
+/* ==============================
+   VEHICLE DETAIL
+============================== */
+
+.vehicle-detail {
+    padding-block: 28px;
+}
+
+.vehicle-detail > a {
+    color: var(--color-primary-hover);
+    font-weight: 600;
+}
+
+.detail-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.6fr)
+        minmax(320px, 1fr);
+
+    align-items: start;
+    gap: 24px;
+
+    margin-top: 18px;
+}
+/* ==============================
+   VEHICLE INFORMATION
+============================== */
+
+.detail-info h1 {
+    font-size: clamp(24px, 3vw, 32px);
+}
+
+.detail-specs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 12px;
+
+    padding-block: 18px;
+    margin-bottom: 16px;
+
+    border-bottom: 1px solid var(--color-border);
+
+    font-weight: 600;
+}
+
+.detail-info h2 {
+    font-size: 18px;
+}
+/* ==============================
+   VEHICLE GALLERY
+============================== */
+
+.vehicle-gallery {
+    margin-top: 16px;
+}
+
+.vehicle-gallery img {
+    width: 100%;
+    aspect-ratio: 2.4;
+    object-fit: cover;
+}
+
+.gallery-main {
+    border-radius: var(--border-radius);
+}
+
+/* Danh sách ảnh nhỏ */
+
+.gallery-thumbs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+
+    margin-top: 10px;
+}
+
+.gallery-thumbs button {
+    overflow: hidden;
+
+    border: 2px solid transparent;
+    border-radius: 8px;
+}
+
+/* Ảnh đang được chọn */
+
+.gallery-thumbs button[aria-pressed="true"] {
+    border-color: var(--color-primary);
+}
+
+.gallery-thumbs button:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+}
+
+/* ==============================
+   VEHICLE SPEC ICONS
+============================== */
+
+.detail-specs li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.detail-specs svg {
+    color: var(--color-secondary);
+}
+/* ==============================
+   RENT BOX
+============================== */
+
+.rent-box {
+    display: grid;
+    gap: 18px;
+
+    padding: 22px;
+
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+}
+
+.rent-box label {
+    display: grid;
+    gap: 6px;
+
+    font-weight: 600;
+}
+
+.rent-box input {
+    width: 100%;
+    min-width: 0;
+
+    padding: 10px;
+
+    border: 1px solid #ccc;
+    border-radius: 8px;
+
+    font-weight: 400;
+}
+/* ==============================
+   RENT TOTAL
+============================== */
+
+.rent-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    padding-top: 14px;
+
+    border-top: 1px solid var(--color-border);
+}
+
+.rent-box h2,
+.rent-total strong {
+    color: var(--color-primary-hover);
+    font-size: 22px;
+}
+
+.rent-box small {
+    color: var(--color-text-light);
+}
+
+.rent-box [role="alert"] {
+    color: #b42318;
+}
+/* ==============================
+   DETAIL RESPONSIVE
+============================== */
+
+@media (max-width: 800px) {
+
+    .detail-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+/* ==============================
+   VEHICLE OVERVIEW
+============================== */
+
+.detail-overview {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 20px;
+}
+
+.detail-gear li,
+.rent-location h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.detail-gear svg,
+.rent-location svg {
+    color: var(--color-secondary);
+    flex-shrink: 0;
+}
+
+/* ==============================
+   RENTAL CONDITIONS
+============================== */
+
+.rent-rules {
+    margin-top: 18px;
+    padding-top: 14px;
+
+    border-top: 1px solid var(--color-border);
+}
+
+.vehicle-detail summary {
+    cursor: pointer;
+
+    color: var(--color-primary-hover);
+    font-weight: 600;
+}
+
+.vehicle-detail details p {
+    margin-top: 8px;
+}
+
+/* ==============================
+   RENT SIDEBAR
+============================== */
+
+.rent-sidebar {
+    display: grid;
+    gap: 16px;
+}
+
+/* Nút tiếp tục đặt xe */
+
+.rent-next {
+    padding: 14px;
+
+    border-radius: 8px;
+
+    background: var(--color-primary);
+    color: white;
+
+    text-align: center;
+    font-weight: 700;
+}
+
+.rent-next:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+}
+
+.rent-next:disabled {
+    background: var(--color-border);
+    color: var(--color-text-light);
+
+    cursor: not-allowed;
+}
+
+.rent-note {
+    text-align: center;
+}
+
+/* ==============================
+   PICKUP LOCATION
+============================== */
+
+.rent-location {
+    gap: 8px;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 560px) {
+
+    .detail-overview {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* ==============================
+   VEHICLE CALENDAR
+============================== */
+
+.vehicle-calendar {
+    margin-top: 24px;
+    padding-top: 16px;
+
+    border-top: 1px solid var(--color-border);
+}
+
+.vehicle-calendar h2 {
+    font-size: 20px;
+}
+
+.vehicle-calendar p,
+.vehicle-calendar > small {
+    font-size: 14px;
+    color: var(--color-text-light);
+}
+
+/* Danh sách ngày */
+
+.vehicle-calendar ul {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 8px;
+
+    margin: 12px 0;
+}
+
+/* Ngày còn trống */
+
+.vehicle-calendar li {
+    display: grid;
+    text-align: center;
+
+    padding: 8px 0;
+
+    background: #e5eed7;
+    color: var(--color-secondary);
+
+    border: 2px solid transparent;
+    border-radius: 8px;
+}
+
+/* Ngày đã có đơn */
+
+.vehicle-calendar [data-busy="true"] {
+    background: #fbe5df;
+    color: #942e20;
+}
+
+/* Ngày người dùng đang chọn */
+
+.vehicle-calendar [data-selected="true"] {
+    border-color: var(--color-primary);
+}
+
+/* ==============================
+   CALENDAR RESPONSIVE
+============================== */
+
+@media (max-width: 1024px) {
+
+    .vehicle-calendar ul {
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+}
+
+@media (max-width: 560px) {
+
+    .vehicle-calendar ul {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+/* Trạng thái kiểm tra lịch thuê */
+
+.rent-checking,
+.rent-available,
+.rent-error {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+.rent-checking {
+    background: #f5f5f5;
+    color: #666;
+}
+
+.rent-available {
+    background: #edf4e8;
+    color: #234b3c;
+}
+
+.rent-error {
+    background: #fff0ed;
+    color: #bd3825;
+}
+
+.rent-next:disabled {
+    background: #d6d3d1;
+    color: #777;
+    cursor: not-allowed;
+}

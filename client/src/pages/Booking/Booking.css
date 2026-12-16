@@ -1,0 +1,303 @@
+/* ==============================
+   BOOKING PAGE
+============================== */
+
+.booking {
+    padding-block: 28px;
+}
+
+.booking a,
+.booking-steps [aria-current] {
+    color: var(--color-primary-hover);
+    font-weight: 600;
+}
+
+.booking h1 {
+    margin-block: 16px;
+
+    font-size: clamp(24px, 3vw, 34px);
+}
+
+.booking h2 {
+    font-size: 20px;
+}
+
+/* ==============================
+   BOOKING STEPS
+============================== */
+
+.booking-steps {
+    display: flex;
+    gap: 16px;
+
+    margin-bottom: 24px;
+
+    color: var(--color-text-light);
+}
+
+.booking-steps li,
+.booking-place,
+.booking-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Vòng tròn số thứ tự */
+
+.booking-steps span {
+    display: grid;
+    place-items: center;
+
+    width: 32px;
+    height: 32px;
+
+    border: 1px solid currentColor;
+    border-radius: 50%;
+}
+
+/* Bước hiện tại */
+
+.booking-steps [aria-current] span {
+    background: var(--color-primary-hover);
+    color: white;
+
+    border-color: transparent;
+}
+
+/* Đường nối giữa các bước */
+
+.booking-steps li:not(:last-child)::after {
+    content: "";
+
+    width: 48px;
+    height: 2px;
+
+    background: var(--color-border);
+}
+
+/* ==============================
+   BOOKING LAYOUT
+============================== */
+
+.booking-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+
+    align-items: start;
+    gap: 24px;
+}
+
+.booking-panel {
+    display: grid;
+    gap: 12px;
+
+    padding: 22px;
+
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+}
+
+.booking-panel > h2:not(:first-child) {
+    border-top: 1px solid var(--color-border);
+    padding-top: 16px;
+}
+
+/* ==============================
+   VEHICLE INFORMATION
+============================== */
+
+.booking-vehicle {
+    display: grid;
+    grid-template-columns: 35% 1fr;
+
+    align-items: center;
+    gap: 14px;
+}
+
+.booking-vehicle img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+/* ==============================
+   BOOKING TOTAL
+============================== */
+
+.booking-total {
+    padding: 14px;
+
+    border-radius: 8px;
+
+    background: #fff3ec;
+    color: var(--color-primary-hover);
+
+    font-size: 20px;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 800px) {
+
+    .booking-layout {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* ==============================
+   BOOKING INFORMATION
+============================== */
+
+.booking-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.booking-pair dd,
+.booking-place,
+#booking-note {
+    padding: 10px 12px;
+
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+}
+
+.booking-pair dd {
+    margin-top: 6px;
+    font-weight: 600;
+}
+
+/* ==============================
+   BOOKING BADGE
+============================== */
+
+.booking-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 4px;
+    padding: 6px 10px;
+
+    border-radius: 8px;
+
+    background: #eef1e5;
+    color: var(--color-secondary);
+}
+
+.booking-row {
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+/* ==============================
+   PICKUP LOCATION
+============================== */
+
+.booking-place {
+    border-color: var(--color-primary);
+
+    background: #fff8f4;
+
+    accent-color: var(--color-primary);
+}
+
+/* ==============================
+   BOOKING NOTE
+============================== */
+
+#booking-note {
+    width: 100%;
+    min-width: 0;
+
+    resize: vertical;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 640px) {
+
+    .booking-steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+    }
+
+    .booking-steps li {
+        flex-direction: column;
+        text-align: center;
+        font-size: 13px;
+    }
+
+    .booking-steps li:not(:last-child)::after {
+        display: none;
+    }
+
+    .booking-pair {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* ==============================
+   BOOKING CONFIRMATION
+============================== */
+
+.booking-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    margin-top: 8px;
+
+    cursor: pointer;
+}
+
+.booking-check input {
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+    margin-top: 3px;
+
+    accent-color: var(--color-primary);
+}
+
+/* ==============================
+   BOOKING SUBMIT BUTTON
+============================== */
+
+.booking-submit {
+    padding: 14px;
+
+    border-radius: 8px;
+
+    font-weight: 700;
+    color: white;
+
+    background: var(--color-primary);
+}
+
+.booking-submit:enabled:hover {
+    background: var(--color-primary-hover);
+}
+
+.booking-submit:disabled {
+    background: var(--color-border);
+    color: var(--color-text-light);
+
+    cursor: not-allowed;
+}
+
+/* ==============================
+   BOOKING ERROR
+============================== */
+
+.booking [role="alert"] {
+    color: #b42318;
+}

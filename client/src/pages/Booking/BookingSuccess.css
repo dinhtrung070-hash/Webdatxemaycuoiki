@@ -1,0 +1,124 @@
+/* ==============================
+   BOOKING SUCCESS
+============================== */
+
+.receipt {
+    max-width: 940px;
+    text-align: center;
+}
+
+.receipt .booking-panel {
+    margin-block: 24px;
+
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+/* ==============================
+   BOOKING CODE
+============================== */
+
+.receipt-code,
+.receipt-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.receipt-code b {
+    font-size: 22px;
+}
+
+.receipt-code button {
+    display: grid;
+    padding: 6px;
+
+    color: var(--color-secondary);
+}
+
+.receipt .booking-badge {
+    background: #fff1d6;
+    color: #8b4a00;
+}
+
+.receipt [role="status"]:empty {
+    display: none;
+}
+
+/* ==============================
+   VEHICLE INFORMATION
+============================== */
+
+.receipt-bike {
+    display: grid;
+    grid-template-columns: 34% 1fr;
+    gap: 24px;
+
+    padding-block: 18px;
+
+    border-top: 1px solid var(--color-border);
+}
+
+.receipt-bike img {
+    width: 100%;
+    align-self: center;
+
+    border-radius: 10px;
+}
+
+.receipt .booking-pair {
+    margin-top: 16px;
+    font-size: 14px;
+}
+
+.receipt dd {
+    padding: 0;
+    border: 0;
+}
+
+/* ==============================
+   PICKUP REMINDER
+============================== */
+
+.receipt-tip {
+    padding: 14px;
+
+    background: #fff6e4;
+    border-radius: 8px;
+}
+
+/* ==============================
+   ACTION BUTTONS
+============================== */
+
+.receipt-actions {
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.receipt-actions a {
+    padding: 13px 24px;
+
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+
+    background: white;
+    color: var(--color-text);
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 760px) {
+
+    .receipt-bike {
+        grid-template-columns: 1fr;
+    }
+
+    .receipt-actions > * {
+        width: 100%;
+    }
+
+}

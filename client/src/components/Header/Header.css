@@ -1,0 +1,232 @@
+.header {
+    background-color: var(--color-white);
+    border-bottom: 1px solid var(--color-border);
+    position: relative;
+    z-index: 100;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 72px;
+}
+.header-logo {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    color: var(--color-text);
+}
+
+.header-logo span {
+    color: var(--color-primary);
+}
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.header-nav a {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-text);
+    transition: color 0.2s ease;
+}
+
+.header-nav a:hover {
+    color: var(--color-primary);
+}
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.login-btn {
+    font-size: 15px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.login-btn:hover {
+    color: var(--color-primary);
+}
+
+.register-btn {
+    padding: 9px 22px;
+    border: 1px solid var(--color-primary);
+    border-radius: 8px;
+
+    color: var(--color-primary);
+    font-size: 15px;
+    font-weight: 600;
+
+    transition: all 0.2s ease;
+}
+
+.register-btn:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+.menu-toggle {
+    display: none;
+    color: var(--color-text);
+}
+
+@media (max-width: 960px) {
+    .header-container {
+        min-height: 64px;
+    }
+
+    .header-logo {
+        font-size: 28px;
+    }
+
+    .header-nav {
+        display: none;
+
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+
+        padding: 24px;
+
+        background-color: var(--color-white);
+        border-top: 1px solid var(--color-border);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .header-nav.active {
+        display: flex;
+    }
+
+    .header-actions {
+        margin-left: auto;
+        margin-right: 24px;
+        gap: 16px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 540px) {
+    .header-actions {
+        gap: 12px;
+        margin-right: 16px;
+    }
+
+    .login-btn,
+    .register-btn {
+        font-size: 13px;
+    }
+
+    .register-btn {
+        padding: 7px 12px;
+    }
+}
+/* ==============================
+   ACCOUNT MENU
+============================== */
+
+.account-menu {
+    position: relative;
+}
+
+.header-account {
+    min-height: 44px;
+}
+
+/* Avatar */
+
+.header-account .account-avatar {
+    background: #f8e5dc;
+    color: var(--color-primary-hover);
+}
+
+/* Giới hạn độ dài tên */
+
+.account-name {
+    max-width: 160px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Xoay mũi tên khi mở menu */
+
+.header-account[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+
+/* ==============================
+   DROPDOWN
+============================== */
+
+.account-dropdown {
+    position: absolute;
+
+    top: calc(100% + 8px);
+    right: 0;
+
+    width: min(232px, calc(100vw - 84px));
+
+    padding: 6px;
+
+    background: white;
+
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+
+    box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+}
+
+/* Các mục trong dropdown */
+
+.account-dropdown a {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    padding: 12px;
+
+    font-size: 15px;
+
+    border-radius: 8px;
+}
+
+/* Đường phân cách */
+
+.account-dropdown a:last-child {
+    border-top: 1px solid var(--color-border);
+}
+
+/* Hiệu ứng khi di chuột */
+
+.account-dropdown a:hover,
+.account-dropdown a:focus-visible {
+    background: #fff0e8;
+    color: var(--color-primary-hover);
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 540px) {
+
+    .account-name {
+        display: none;
+    }
+
+}

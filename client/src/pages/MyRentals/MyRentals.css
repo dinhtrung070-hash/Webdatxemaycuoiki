@@ -1,0 +1,304 @@
+/* ==============================
+   MY RENTALS
+============================== */
+
+.my-rentals {
+    padding-block: 32px;
+}
+
+.my-rentals > p {
+    color: var(--color-text-light);
+}
+
+.my-rentals a {
+    color: var(--color-primary-hover);
+}
+
+/* ==============================
+   FILTER AND SEARCH
+============================== */
+
+.rental-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-block: 22px;
+}
+
+.rental-tools button,
+.rental-tools input,
+.rental-card {
+    background: white;
+
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+
+    padding: 10px 14px;
+    font-size: 14px;
+}
+
+.rental-tools input {
+    margin-left: auto;
+    width: min(100%, 280px);
+}
+
+.rental-tools [aria-pressed="true"],
+.rental-toggle {
+    background: var(--color-primary-hover);
+    color: white;
+}
+
+/* ==============================
+   RENTAL CARD
+============================== */
+
+.rental-card {
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.rental-card summary {
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        1.4fr
+        1.3fr
+        1.15fr
+        130px;
+
+    gap: 16px;
+    align-items: center;
+
+    cursor: pointer;
+}
+
+.rental-card summary > span {
+    display: grid;
+    gap: 6px;
+}
+
+.rental-card img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.rental-card strong {
+    font-size: 17px;
+}
+
+/* ==============================
+   RENTAL STATUS
+============================== */
+
+.rental-card b,
+.rental-toggle {
+    padding: 6px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.rental-card b {
+    background: #eee;
+}
+
+/* Chờ nhận xe */
+
+.rental-card [data-status="pending"] {
+    background: #fff1d6;
+    color: #8b4a00;
+}
+
+/* Đang thuê */
+
+.rental-card [data-status="active"] {
+    background: #e3effc;
+    color: #174775;
+}
+
+/* Hoàn thành */
+
+.rental-card [data-status="completed"] {
+    background: #e1efdb;
+    color: #245631;
+}
+
+/* ==============================
+   RENTAL DETAILS
+============================== */
+
+.rental-extra {
+    margin-top: 12px;
+    padding-top: 12px;
+
+    border-top: 1px solid var(--color-border);
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 960px) {
+
+    .rental-card summary {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .rental-card summary > span:last-child {
+        grid-column: 1 / -1;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .rental-tools input {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 560px) {
+
+    .rental-card summary {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* ==============================
+   CANCEL BUTTON
+============================== */
+
+.cancel-trigger {
+    margin-top: 12px;
+
+    color: #b42318;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* ==============================
+   CANCEL DIALOG
+============================== */
+
+.cancel-dialog {
+    width: min(480px, 92vw);
+
+    margin: auto;
+    padding: 24px;
+
+    border: 0;
+    border-radius: var(--border-radius);
+
+    color: var(--color-text);
+}
+
+/* Làm tối phần phía sau hộp thoại */
+
+.cancel-dialog::backdrop {
+    background: rgb(0 0 0 / 35%);
+}
+
+.cancel-dialog p {
+    margin-top: 10px;
+}
+
+/* ==============================
+   DIALOG ACTIONS
+============================== */
+
+.cancel-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+
+    margin-top: 22px;
+}
+
+.cancel-actions button {
+    padding: 12px;
+
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+
+    font-weight: 600;
+}
+
+.cancel-actions .cancel-confirm {
+    background: #b42318;
+    color: white;
+}
+
+/* ==============================
+   RENTAL NOTIFICATION
+============================== */
+
+.rental-notice:not(:empty) {
+    padding: 12px;
+    margin-bottom: 16px;
+
+    background: white;
+
+    border-left: 3px solid var(--color-primary);
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 440px) {
+
+    .cancel-actions {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* ==============================
+   RENTAL DETAIL
+============================== */
+
+.rental-view .booking-layout {
+    margin-top: 18px;
+    overflow-wrap: anywhere;
+}
+
+.rental-view img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* ==============================
+   RENTAL PROGRESS
+============================== */
+
+.rental-progress {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 4px;
+    margin-block: 24px;
+
+    text-align: center;
+
+    font-size: clamp(12px, 2vw, 15px);
+    color: var(--color-text-light);
+}
+
+.rental-progress li {
+    padding-top: 8px;
+
+    border-top: 3px solid var(--color-border);
+}
+
+/* Các bước đã trải qua */
+
+.rental-progress [data-reached="true"] {
+    color: var(--color-secondary);
+
+    border-color: currentColor;
+}
+
+/* Trạng thái hiện tại */
+
+.rental-progress [aria-current="step"] {
+    color: var(--color-primary-hover);
+    font-weight: 700;
+}

@@ -1,0 +1,400 @@
+/* ==============================
+   ACCOUNT LAYOUT
+============================== */
+
+.account-layout {
+    display: grid;
+
+    grid-template-columns: 230px minmax(0, 1fr);
+
+    gap: 28px;
+
+    max-width: 1440px;
+    padding-block: 32px;
+}
+
+/* Điều chỉnh trang lượt thuê */
+
+.account-layout .my-rentals {
+    max-width: none;
+    padding: 0;
+}
+
+/* ==============================
+   SIDEBAR
+============================== */
+
+.account-sidebar,
+.account-profile {
+    background: white;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+}
+
+.account-sidebar {
+    display: flex;
+    flex-direction: column;
+
+    min-height: 450px;
+    padding: 12px;
+}
+
+.account-user,
+.account-sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px;
+    font-size: 15px;
+}
+
+.account-user {
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: 12px;
+}
+
+/* ==============================
+   AVATAR
+============================== */
+
+.account-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 50%;
+
+    background: var(--color-primary-hover);
+
+    color: white;
+    font-weight: 700;
+}
+
+/* ==============================
+   SIDEBAR NAVIGATION
+============================== */
+
+.account-sidebar a {
+    border-radius: 8px;
+}
+
+.account-sidebar a:hover,
+.account-sidebar a[aria-current="page"] {
+    background: #fff0e8;
+    color: var(--color-primary-hover);
+}
+
+.account-sidebar a[aria-current="page"] {
+    font-weight: 600;
+}
+
+/* Nút thoát */
+
+.account-exit {
+    margin-top: auto;
+
+    border-top: 1px solid var(--color-border);
+}
+
+/* ==============================
+   PROFILE
+============================== */
+
+.account-profile {
+    display: grid;
+    gap: 12px;
+
+    margin-top: 16px;
+    padding: 22px;
+}
+
+/* ==============================
+   HEADER ACCOUNT
+============================== */
+
+.header-account {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-weight: 600;
+}
+
+.header-account .account-avatar {
+    width: 34px;
+    height: 34px;
+
+    font-size: 14px;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 1180px) {
+
+    .account-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .account-sidebar,
+    .account-sidebar nav {
+        display: flex;
+        flex-flow: row wrap;
+        align-items: center;
+    }
+
+    .account-sidebar {
+        min-height: 0;
+    }
+
+    .account-user,
+    .account-exit {
+        margin: 0;
+        border: 0;
+    }
+
+}
+/* ==============================
+   PROFILE LAYOUT
+============================== */
+
+.profile-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 2fr)
+        minmax(300px, 1fr);
+
+    align-items: start;
+    gap: 18px;
+
+    overflow-wrap: anywhere;
+}
+
+/* ==============================
+   PROFILE INFORMATION
+============================== */
+
+.profile-person {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.profile-person .account-avatar {
+    width: 74px;
+    height: 74px;
+
+    flex-shrink: 0;
+
+    background: #f8e5dc;
+    color: var(--color-primary-hover);
+
+    font-size: 24px;
+}
+
+/* ==============================
+   UPCOMING RENTAL
+============================== */
+
+.profile-grid img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.profile-grid a {
+    color: var(--color-primary-hover);
+    font-weight: 600;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 800px) {
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+}
+/* ==============================
+   PROFILE FORM
+============================== */
+
+.profile-fields {
+    display: grid;
+    flex: 1;
+
+    min-width: 0;
+
+    gap: 14px;
+}
+
+/* ==============================
+   PROFILE ACTIONS
+============================== */
+
+.profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+}
+
+.profile-actions button {
+    padding: 10px 16px;
+
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+}
+
+/* Ẩn thông báo khi chưa có nội dung */
+
+.profile-form [role="status"]:empty {
+    display: none;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 560px) {
+
+    .profile-form .profile-person {
+        display: grid;
+    }
+
+}
+/* ==============================
+   LICENSE FORM
+============================== */
+
+.license-grid {
+    display: grid;
+
+    grid-template-columns:
+        1.4fr
+        1fr
+        1.1fr;
+
+    gap: 14px;
+    align-items: end;
+}
+
+.license-grid .register-field,
+.license-grid input {
+    min-width: 0;
+}
+
+/* Hạng giấy phép */
+
+.license-grid select {
+    padding: 10px 12px;
+
+    background: white;
+
+    border: 1px solid #ccc;
+    border-radius: 6px;
+
+    font-weight: 400;
+}
+
+/* ==============================
+   LICENSE NUMBER
+============================== */
+
+.license-input {
+    position: relative;
+}
+
+.license-input input {
+    padding-right: 80px;
+}
+
+/* Nút ẩn hiện số */
+
+.license-input button {
+    position: absolute;
+
+    right: 10px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: var(--color-primary-hover);
+    font-size: 14px;
+}
+
+.license-input button:disabled {
+    color: var(--color-text-light);
+
+    cursor: default;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 1000px) {
+
+    .license-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* ==============================
+   ACCOUNT SECURITY
+============================== */
+
+.security-toggle {
+    display: grid;
+
+    grid-template-columns: auto 1fr auto;
+
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px;
+
+    text-align: left;
+
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+}
+
+/* Hiệu ứng khi hover và mở form */
+
+.security-toggle:hover,
+.security-toggle[aria-expanded="true"] {
+    background: #fff5ef;
+
+    color: var(--color-primary-hover);
+}
+
+/* Xoay mũi tên khi mở form */
+
+.security-toggle[aria-expanded="true"] svg:last-child {
+    transform: rotate(90deg);
+}
+
+/* ==============================
+   CHANGE PASSWORD FORM
+============================== */
+
+.account-security .register-form {
+    margin-top: 0;
+}
+
+.account-security [role="status"] {
+    color: var(--color-secondary);
+}
