@@ -83,6 +83,7 @@ function Record({ order, bike }) {
     const stamp = day(now) + 'T' + now.toTimeString().slice(0, 5)
     const [inspectionTime, setInspectionTime] = useState(stamp)
 
+    // Tính số phút trả muộn
     const lateMinutes = !start && inspectionTime
         ? Math.max(
             0,
@@ -93,19 +94,21 @@ function Record({ order, bike }) {
         )
         : 0
 
-    const lateDays = Math.max(
-        0,
-        Math.ceil((lateMinutes - 60) / 1440)
-    )
+    // Làm tròn lên số giờ trả muộn
+    const lateHours = Math.ceil(lateMinutes / 60)
 
-    const previewLateFee = lateDays * Number(order.dailyPrice)
+    // Tính phụ phí
+    const previewLateFee = lateHours * 50000
 
+    // Tiền thuê ban đầu
     const baseTotal = Number(order.baseTotal ?? order.total)
 
+    // Phụ phí trả muộn
     const finalLateFee = editable
         ? previewLateFee
         : Number(order.lateFee ?? 0)
 
+    // Tổng thanh toán
     const finalTotal = baseTotal + finalLateFee
     const [km, setKm] = useState(String(bike.km))
     const [error, setError] = useState('')
@@ -160,11 +163,16 @@ function Record({ order, bike }) {
                             </b>
                         </p>
 
-                        {editable && lateMinutes > 60 && (
+                        {editable && lateMinutes > 0 && (
                             <div className="st-tip">
-                                Trả muộn {Math.floor(lateMinutes / 60)} giờ{' '}
-                                {lateMinutes % 60} phút.
-                                Tính thêm {lateDays} ngày thuê.
+                                <div>
+                                    Trả muộn {Math.floor(lateMinutes / 60)} giờ{' '}
+                                    {lateMinutes % 60} phút.
+                                </div>
+
+                                <div>
+                                    Phụ phí: {lateHours} giờ × 50.000 đ
+                                </div>
                             </div>
                         )}
                     </>

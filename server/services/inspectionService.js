@@ -1,20 +1,24 @@
 import pool from '../config/db.js'
 
-function calculateLateFee(actualReturn, expectedReturn, dailyPrice) {
+// Tính phụ phí trả xe muộn
+function calculateLateFee(actualReturn, expectedReturn) {
+
     const actual = Date.parse(actualReturn + ':00+07:00')
     const expected = Date.parse(expectedReturn + ':00+07:00')
 
+    // Tính số phút trả muộn
     const lateMinutes = (actual - expected) / 60000
 
-    if (lateMinutes <= 60) {
+    // Trả đúng giờ hoặc trước hạn
+    if (lateMinutes <= 0) {
         return 0
     }
 
-    const lateDays = Math.ceil(
-        (lateMinutes - 60) / 1440
-    )
+    // Làm tròn lên số giờ trả muộn
+    const lateHours = Math.ceil(lateMinutes / 60)
 
-    return lateDays * Number(dailyPrice)
+    // Phụ phí 50.000 đồng mỗi giờ
+    return lateHours * 50000
 }
 
 export async function staffOrders(db = pool) {
@@ -112,7 +116,7 @@ export async function recordInspection(code, staffId, body = {}, db = pool) {
             VALUES (?,?,?,?,?,?,?)`, [r.id, staffId, kind, at, km, condition.trim(), Number(maintenance)])
         const lateFee = start
             ? 0
-            : calculateLateFee(at, r.dropoff, r.dailyPrice)
+            : calculateLateFee(at, r.dropoff)
 
         await c.execute(`
     UPDATE rentals

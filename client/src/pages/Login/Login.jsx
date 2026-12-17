@@ -10,17 +10,17 @@ import { loginAccount } from '../../services/authApi'
 import './Login.css'
 
 export default function Login({ onLogin }) {
-    const navigate = useNavigate()
-    const [loading, setLoading] = useState(false)
+    const navigate = useNavigate() 
+    const [loading, setLoading] = useState(false) 
 
-    const location = useLocation()
+    const location = useLocation() 
 
-    const [message, setMessage] = useState(
+    const [message, setMessage] = useState( 
         location.state?.message || ''
     )
     const [errors, setErrors] = useState({})
 
-    async function handleSubmit(event) {
+    async function handleSubmit(event) { //hàm kiểm tra lỗi đăng nhập
         event.preventDefault()
         if (loading) return
         // Lấy dữ liệu từ form
@@ -83,7 +83,7 @@ export default function Login({ onLogin }) {
             setLoading(false)
         }
     }
-    function handleChange(event) {
+    function handleChange(event) { //hàm tự động xóa lỗi khi người dùng nhập lại 
         const name = event.target.name
 
         setMessage('')
